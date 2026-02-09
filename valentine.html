@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        background: url('us.jpg') center/cover no-repeat;
+    }
+
+    .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+    }
+
+    .card {
+        position: relative;
+        text-align: center;
+        background: rgba(255,255,255,0.9);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        z-index: 1;
+    }
+
+    #countdown {
+        font-size: 60px;
+        color: #ff4e7a;
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        display: none;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        margin: 10px;
+        cursor: pointer;
+        display: none;
+    }
+
+    #yesBtn {
+        background: #ff4e7a;
+        color: white;
+    }
+
+    #noBtn {
+        background: #ddd;
+        position: absolute;
+    }
+
+    #message {
+        font-size: 22px;
+        margin-top: 20px;
+        color: #ff4e7a;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="card">
+    <div id="countdown">10</div>
+    <h1 id="question">Pika, will you be my Valentine? 💖</h1>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+    <div id="message">Cheers to our 6 ❤️</div>
+</div>
+
+<script>
+let count = 10;
+const countdownEl = document.getElementById("countdown");
+const question = document.getElementById("question");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+
+// Countdown from 10 to 1
+const timer = setInterval(() => {
+    count--;
+    if (count > 0) {
+        countdownEl.textContent = count;
+    } else {
+        clearInterval(timer);
+        countdownEl.style.display = "none";
+        question.style.display = "block";
+        yesBtn.style.display = "inline-block";
+        noBtn.style.display = "inline-block";
+    }
+}, 1000);
+
+// Playful No button
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// Yes click
+yesBtn.addEventListener("click", () => {
+    message.style.display = "block";
+});
+</script>
+
+</body>
+</html>
